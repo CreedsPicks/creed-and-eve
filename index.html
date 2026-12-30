@@ -3,12 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:3455; img-src https:; media-src blob:; base-uri 'none'; form-action 'none'">
 <title>CREED AND EVE</title>
-<style>body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;color:#222}nav a{margin-right:1rem}</style>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 </head>
 <body>
-<nav><a href="./">Home</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
-<h1>CREED AND EVE</h1>
-<p>CREED AND EVE is a tool its owner uses to publish their own original videos to their own TikTok account.</p>
-<p>Questions? Use <a href="https://github.com/CreedsPicks/creed-and-eve/issues">our contact page on GitHub</a>. That page is public, so please do not post private information there.</p>
-</body></html>
+<header>
+  <strong>CREED AND EVE</strong>
+  <nav><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></nav>
+</header>
+<main>
+  <h1>Publish your videos to TikTok</h1>
+  <p>Connect your TikTok account, choose an original video, review the details, then post it or send it to your TikTok inbox as a draft.</p>
+  <p id="message" role="status" hidden></p>
+
+  <section id="offline" hidden>
+    <h2>Start the helper app</h2>
+    <p>CREED AND EVE uses a small helper app on your computer, so your TikTok access never sits on a public server. Start it, allow local network access if Chrome asks, then try again.</p>
+    <button id="retry">Try again</button>
+  </section>
+
+  <section id="login" hidden>
+    <h2>1. Connect your account</h2>
+    <p>You will go to TikTok to approve access. You can disconnect at any time.</p>
+    <a class="button" href="http://127.0.0.1:3455/connect">Continue with TikTok</a>
+  </section>
+
+  <div id="app" hidden>
+    <section class="account">
+      <img id="avatar" alt="" width="48" height="48">
+      <div>Connected as <strong id="name"></strong><br><small id="username"></small></div>
+      <button id="disconnect" class="quiet">Disconnect</button>
+    </section>
+
+    <form id="form">
+      <section>
+        <h2>Choose a video</h2>
+        <input id="file" type="file" accept=".mp4,.mov,.webm" aria-label="Video file" required>
+        <video id="preview" controls playsinline hidden></video>
+      </section>
+
+      <section>
+        <h2>Choose where it goes</h2>
+        <label><input type="radio" name="mode" value="post" checked> Post to my TikTok profile</label>
+        <label><input type="radio" name="mode" value="draft"> Send to my TikTok inbox as a draft, and finish it in the TikTok app</label>
+      </section>
+
+      <section id="details">
+        <h2>Post details</h2>
+        <label for="title">Caption</label>
+        <textarea id="title" rows="3" maxlength="2200"></textarea>
+        <label for="privacy">Who can view this post</label>
+        <select id="privacy" required></select>
+        <fieldset>
+          <legend>Allow others to</legend>
+          <label><input type="checkbox" id="comment"> Comment</label>
+          <label><input type="checkbox" id="duet"> Duet</label>
+          <label><input type="checkbox" id="stitch"> Stitch</label>
+        </fieldset>
+        <label><input type="checkbox" id="ai"> Label as AI-generated</label>
+        <label><input type="checkbox" id="disclose"> Disclose commercial content</label>
+        <fieldset id="brands" hidden>
+          <legend>This video promotes</legend>
+          <label><input type="checkbox" id="own"> Your brand: you or your own business</label>
+          <label><input type="checkbox" id="branded"> Branded content: another brand or a third party</label>
+          <p id="brandnote"></p>
+        </fieldset>
+      </section>
+
+      <section>
+        <p id="consent">By posting, you agree to TikTok's <span id="bc" hidden><a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a> and </span><a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.</p>
+        <button id="submit">Post to TikTok</button>
+        <p><small>Nothing is sent until you press this button. TikTok may take a few minutes to process the video.</small></p>
+      </section>
+    </form>
+  </div>
+</main>
+<footer><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="https://github.com/CreedsPicks/creed-and-eve/issues">Contact</a><p>Not affiliated with or endorsed by TikTok.</p></footer>
+</body>
+</html>
